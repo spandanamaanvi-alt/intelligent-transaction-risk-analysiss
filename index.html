@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fraud Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">F</div>
+                <div>
+                    <strong>FraudGuard</strong>
+                    <small>ML Security System</small>
+                </div>
+            </div>
+
+            <p class="nav-heading">MENU</p>
+            <a class="nav-link active" href="#dashboard">▦ Dashboard</a>
+            <a class="nav-link" href="#upload">↑ Analyse Transactions</a>
+            <a class="nav-link" href="#performance">◈ Model Performance</a>
+            <a class="nav-link" href="#resultsSection">▤ Results</a>
+
+            <div class="sidebar-bottom">
+                <div class="security-icon">✓</div>
+                <strong>Intelligent Security</strong>
+                <small>Machine learning based transaction analysis.</small>
+            </div>
+        </aside>
+
+        <main class="main-content" id="dashboard">
+
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">FINANCIAL SECURITY / OVERVIEW</p>
+                    <h1>Fraud Detection Dashboard</h1>
+                    <p class="muted">Monitor and analyse suspicious online transactions.</p>
+                </div>
+                <div id="apiStatus" class="status">
+                    Checking backend connection...
+                </div>
+            </header>
+
+            <section class="welcome">
+                <div>
+                    <span class="welcome-tag">MACHINE LEARNING PROJECT</span>
+                    <h2>Welcome to FraudGuard</h2>
+                    <p>Identify potentially fraudulent transactions using your trained machine learning model.</p>
+                </div>
+                <div class="welcome-art">⌁</div>
+            </section>
+
+            <section class="section-block">
+                <div class="section-heading">
+                    <div>
+                        <h2>Transaction Overview</h2>
+                        <p class="muted">Statistics from your latest CSV analysis.</p>
+                    </div>
+                    <span class="live-label">LATEST ANALYSIS</span>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Transactions</span>
+                            <span class="stat-icon blue">▤</span>
+                        </div>
+                        <strong id="totalCount">0</strong>
+                        <small>Transactions analysed</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Potential Fraud</span>
+                            <span class="stat-icon red">!</span>
+                        </div>
+                        <strong id="fraudCount">0</strong>
+                        <small>Flagged by ML model</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Likely Legitimate</span>
+                            <span class="stat-icon green">✓</span>
+                        </div>
+                        <strong id="legitCount">0</strong>
+                        <small>Not flagged by ML model</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Behaviour Alerts</span>
+                            <span class="stat-icon orange">⌁</span>
+                        </div>
+                        <strong id="behaviourCount">0</strong>
+                        <small>Unusual spending amounts</small>
+                    </article>
+                </div>
+            </section>
+
+            <section class="content-grid">
+
+                <section class="panel upload-panel" id="upload">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Analyse Transactions</h2>
+                            <p class="muted">Upload your transaction dataset.</p>
+                        </div>
+                        <span class="panel-icon">↑</span>
+                    </div>
+
+                    <form id="uploadForm">
+                        <label class="file-label" for="csvFile">
+                            <span class="upload-icon">↑</span>
+                            <strong>Choose Transaction CSV</strong>
+                            <small id="fileName">No file selected</small>
+                        </label>
+
+                        <input id="csvFile" type="file" accept=".csv" required>
+
+                        <div class="feature">
+                            <span class="tag">ADDITIONAL FEATURE</span>
+                            <h3>Behaviour Deviation Alert</h3>
+                            <p class="muted">Compare transaction amounts with a user's usual spending pattern.</p>
+
+                            <div class="fields">
+                                <label>
+                                    Usual Average Amount
+                                    <input type="number" id="usualAverage" min="0" step="0.01"
+                                        placeholder="Example: 1500">
+                                </label>
+
+                                <label>
+                                    Usual Standard Deviation
+                                    <input type="number" id="usualStd" min="0" step="0.01" placeholder="Example: 500">
+                                </label>
+                            </div>
+
+                            <small class="hint">Enter both values in the same units as the CSV Amount column, or leave
+                                both blank.</small>
+                        </div>
+
+                        <button type="submit" id="analyseBtn" class="primary-btn">
+                            Analyse CSV →
+                        </button>
+                    </form>
+
+                    <p id="errorMessage" class="error"></p>
+                </section>
+
+                <section class="panel chart-panel">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Transaction Distribution</h2>
+                            <p class="muted">Based on the latest analysis.</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-total">
+                        <strong id="chartTotal">0</strong>
+                        <span>Transactions</span>
+                    </div>
+
+                    <div class="distribution-bar">
+                        <div id="legitBar" class="legit-bar"></div>
+                        <div id="fraudBar" class="fraud-bar"></div>
+                    </div>
+
+                    <div class="legend">
+                        <div><span class="dot green-dot"></span> Likely Legitimate <strong id="legitPercent">0%</strong>
+                        </div>
+                        <div><span class="dot red-dot"></span> Potential Fraud <strong id="fraudPercent">0%</strong>
+                        </div>
+                    </div>
+
+                    <p class="chart-note">The chart updates after a successful CSV analysis.</p>
+                </section>
+            </section>
+
+            <section class="panel performance-panel" id="performance">
+                <div class="section-heading">
+                    <div>
+                        <h2>Model Performance</h2>
+                        <p class="muted">Evaluation metrics from the saved test results.</p>
+                    </div>
+                    <span class="model-label" id="selectedModel">Loading model...</span>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric"><small>Accuracy</small><strong id="accuracy">—</strong></div>
+                    <div class="metric"><small>Precision</small><strong id="precision">—</strong></div>
+                    <div class="metric"><small>Recall</small><strong id="recall">—</strong></div>
+                    <div class="metric"><small>F1 Score</small><strong id="f1">—</strong></div>
+                    <div class="metric"><small>ROC-AUC</small><strong id="roc">—</strong></div>
+                    <div class="metric"><small>PR-AUC</small><strong id="pr">—</strong></div>
+                </div>
+                <p class="chart-note">These metrics are calculated on the held-out test dataset during model training.
+                </p>
+            </section>
+
+            <section id="resultsSection" class="panel results-panel hidden">
+                <div class="section-heading results-heading">
+                    <div>
+                        <h2>Transaction Analysis Results</h2>
+                        <p class="muted" id="resultInfo"></p>
+                    </div>
+                    <button class="secondary-btn" id="downloadBtn" type="button">↓ Download CSV</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Row</th>
+                                <th>Amount</th>
+                                <th>Fraud Probability</th>
+                                <th>ML Prediction</th>
+                                <th>Behaviour Alert</th>
+                                <th>Reason / Z-score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody"></tbody>
+                    </table>
+                </div>
+
+                <p class="disclaimer">
+                    Educational project only. A model prediction or behaviour alert is not proof of fraud. Review
+                    transactions before taking action.
+                </p>
+            </section>
+
+            <footer>
+                FraudGuard • College Mini Project • Fraud Detection in Online Transactions
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
